@@ -327,10 +327,12 @@
                 <div id="timeline-divider">
                     <div class="timeline-traveller">
                         <div>
-                            <i class="fas fa-motorcycle"></i>
+                            <i id="bike" class="fas fa-motorcycle"></i>
                         </div>
                     </div>
                 </div>
+
+            </div>
             </div>
         </section>
 
@@ -466,7 +468,7 @@
                 <div id="timeline-divider">
                     <div class="timeline-traveller">
                         <div>
-                            <i class="fas fa-plane"></i>
+                            <i id="plane" class="fas fa-plane"></i>
                         </div>
                     </div>
                 </div>
@@ -529,7 +531,7 @@
                 <div id="timeline-divider">
                     <div class="timeline-traveller">
                         <div>
-                            <i class="fas fa-car-side"></i>
+                            <i id="car" class="fas fa-car-side"></i>
                         </div>
                     </div>
                 </div>
@@ -607,3 +609,27 @@
 </body>
 
 </html>
+
+<script>
+    const bike = document.getElementById("bike");
+    const car = document.getElementById("car");
+    const plane = document.getElementById("plane");
+
+    let lastScrollTop = 0;
+
+    window.addEventListener("scroll", () => {
+        const currentScroll = window.scrollY;
+
+        if (currentScroll > lastScrollTop) {
+            bike.style.transform = "rotate(90deg)";
+            car.style.transform = "rotate(90deg)";
+            plane.style.transform = "rotate(90deg)";
+        } else if (currentScroll < lastScrollTop) {
+            bike.style.transform = "rotate(-90deg)";
+            car.style.transform = "rotate(-90deg)";
+            plane.style.transform = "rotate(-90deg)";
+        }
+
+        lastScrollTop = Math.max(currentScroll, 0);
+    });
+</script>

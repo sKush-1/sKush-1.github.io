@@ -331,6 +331,30 @@ section:nth-child(2n + 1) {
     color: #433E3F;
 }
 
+#bike {
+    display: block;
+    color: #2857a4;
+    font-size: 28px;
+    transition: transform 0.3s ease;
+    transform: rotate(90deg); 
+}
+
+#car {
+    display: block;
+    color: #2857a4;
+    font-size: 28px;
+    transition: transform 0.3s ease;
+    transform: rotate(90deg); 
+}
+
+#plane {
+    display: block;
+    color: #2857a4;
+    font-size: 28px;
+    transition: transform 0.3s ease;
+    transform: rotate(90deg); 
+}
+
 #timeline-divider .timeline-traveller {
     position: sticky;
     top: 135px;

@@ -428,7 +428,7 @@ section:nth-child(2n + 1) {
 }
 
 .experience-company-name {
-    margin: 5px 0 0;
+    margin: 5px 5px 0;
     color: #eb822d;
     font-weight: 400;
     font-size: 1.4rem;

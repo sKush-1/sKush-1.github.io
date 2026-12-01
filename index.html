@@ -336,14 +336,104 @@
         </section>
 
         <section id="projects">
-            <h1 class="section-heading mb75px">
+            <h1 class="section-heading mb50px">
                 <span>
                     <i class="fas fa-laptop-code"></i>
                 </span>
                 <span> Project Experience </span>
             </h1>
 
-            <div class="timeline">
+            <div class="project-toggle-container" role="tablist" aria-label="Project Categories">
+                <button type="button" class="project-toggle-btn active" data-category="ai" role="tab"
+                    aria-selected="true">
+                    AI &amp; Intelligent Systems
+                </button>
+                <button type="button" class="project-toggle-btn" data-category="backend" role="tab"
+                    aria-selected="false">
+                    Backend Engineering
+                </button>
+            </div>
+
+            <div class="timeline project-timeline active" data-category="ai" role="tabpanel">
+                <div class="timeline-box">
+                    <div class="timeline-container">
+                        <div class="timeline-logo">
+                            <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000030_1550710829_ninjasicon.png"
+                                alt="Project Logo" />
+                        </div>
+                        <a href="https://github.com/sKush-1/cold-chain-logistics.git" target="_blank"
+                            rel="noopener noreferrer">
+                            <h3 class="experience-designation m0 m-blue">
+                                Cold Chain Logistics
+                            </h3>
+                        </a>
+                        <h4 class="experience-company-name">
+                            LangChain, LangGraph, Pinecone, MSSQL, Docker
+                        </h4>
+
+                        <p class="experience-description text-justify">
+                            • &nbsp; Engineered a multi-tool AI agent using <strong>LangGraph</strong> and
+                            <strong>LangChain</strong> to investigate cold-chain incidents by orchestrating SQL fleet
+                            telemetry queries, live weather API calls, and SOP-based retrieval through tool calling.
+                            <br />
+                            • &nbsp; Implemented a <strong>RAG pipeline</strong> using <strong>Pinecone</strong> and
+                            <strong>HuggingFace embeddings</strong>, with document parsing, chunking, incremental
+                            hash-based ingestion, and semantic retrieval for operational compliance procedures.
+                            <br />
+                            • &nbsp; Designed a secure <strong>SQL Server</strong> access layer with semantic views and
+                            read-only agent permissions, restricting LLM-generated queries to authorized fleet data
+                            while protecting legacy tables.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-box right">
+                    <div class="timeline-container">
+                        <div class="timeline-logo">
+                            <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000030_1550710829_ninjasicon.png"
+                                alt="Project Logo" />
+                        </div>
+                        <a href="https://github.com/sKush-1/company-policy-rag.git" target="_blank"
+                            rel="noopener noreferrer">
+                            <h3 class="experience-designation m0 m-blue">
+                                Atlas Enterprise AI
+                            </h3>
+                        </a>
+                        <h4 class="experience-company-name">
+                            Python, FastAPI, LangGraph, Amazon Bedrock, Pinecone, PostgreSQL, AWS
+                        </h4>
+
+                        <p class="experience-description text-justify">
+                            • &nbsp; Built an enterprise knowledge assistant using <strong>FastAPI</strong>,
+                            <strong>LangGraph</strong>, and <strong>Amazon Bedrock</strong>, orchestrating document
+                            retrieval, grounded response generation, and guardrail checks through a stateful RAG
+                            workflow.
+                            <br />
+                            • &nbsp; Developed a document ingestion pipeline supporting <strong>PDF, DOCX, and text
+                                files</strong>, generating embeddings with <strong>Bedrock Titan</strong> and indexing
+                            document chunks in <strong>Pinecone</strong> for semantic search.
+                            <br />
+                            • &nbsp; Implemented persistent conversational history, tenant/group-filtered document
+                            retrieval, deterministic input/output guardrails, and human-in-the-loop approval workflows
+                            backed by <strong>PostgreSQL</strong>.
+                            <br />
+                            • &nbsp; Containerized the application with <strong>Docker</strong> and designed an
+                            <strong>AWS CI/CD</strong> deployment workflow using <strong>GitHub Actions</strong>,
+                            <strong>Amazon ECR</strong>, and <strong>EC2</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-divider">
+                    <div class="timeline-traveller">
+                        <div>
+                            <i class="fas fa-plane timeline-plane"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline project-timeline" data-category="backend" role="tabpanel">
                 <div class="timeline-box">
                     <div class="timeline-container">
                         <div class="timeline-logo">
@@ -464,10 +554,10 @@
                     </div>
                 </div>
 
-                <div id="timeline-divider">
+                <div class="timeline-divider">
                     <div class="timeline-traveller">
                         <div>
-                            <i id="plane" class="fas fa-plane"></i>
+                            <i class="fas fa-plane timeline-plane"></i>
                         </div>
                     </div>
                 </div>
@@ -612,21 +702,25 @@
 <script>
     const bike = document.getElementById("bike");
     const car = document.getElementById("car");
-    const plane = document.getElementById("plane");
+    const planes = document.querySelectorAll("#plane, .timeline-plane");
 
     let lastScrollTop = 0;
 
     window.addEventListener("scroll", () => {
         const currentScroll = window.scrollY;
+        const rotation =
+            currentScroll > lastScrollTop
+                ? "rotate(90deg)"
+                : currentScroll < lastScrollTop
+                  ? "rotate(-90deg)"
+                  : null;
 
-        if (currentScroll > lastScrollTop) {
-            bike.style.transform = "rotate(90deg)";
-            car.style.transform = "rotate(90deg)";
-            plane.style.transform = "rotate(90deg)";
-        } else if (currentScroll < lastScrollTop) {
-            bike.style.transform = "rotate(-90deg)";
-            car.style.transform = "rotate(-90deg)";
-            plane.style.transform = "rotate(-90deg)";
+        if (rotation) {
+            if (bike) bike.style.transform = rotation;
+            if (car) car.style.transform = rotation;
+            planes.forEach((plane) => {
+                plane.style.transform = rotation;
+            });
         }
 
         lastScrollTop = Math.max(currentScroll, 0);

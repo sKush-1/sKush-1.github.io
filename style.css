@@ -321,7 +321,8 @@ section:nth-child(2n + 1) {
     width: 100%;
 }
 
-#timeline-divider {
+#timeline-divider,
+.timeline-divider {
     position: absolute;
     width: 0;
     top: 10%;
@@ -347,7 +348,8 @@ section:nth-child(2n + 1) {
     transform: rotate(90deg); 
 }
 
-#plane {
+#plane,
+.timeline-plane {
     display: block;
     color: #2857a4;
     font-size: 28px;
@@ -355,17 +357,64 @@ section:nth-child(2n + 1) {
     transform: rotate(90deg); 
 }
 
-#timeline-divider .timeline-traveller {
+#timeline-divider .timeline-traveller,
+.timeline-divider .timeline-traveller {
     position: sticky;
     top: 135px;
     z-index: 2;
 }
 
-#timeline-divider i {
+#timeline-divider i,
+.timeline-divider i {
     transform: rotate(90deg);
     margin-top: -35px;
     display: block;
     color: #2857a4;
+}
+
+/* Project Category Toggle */
+
+.project-toggle-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+    padding: 6px;
+    background-color: #eef3fb;
+    border-radius: 30px;
+    border: 1px solid #d0ddf2;
+    flex-wrap: wrap;
+}
+
+.project-toggle-btn {
+    border: none;
+    background: transparent;
+    color: #2857a4;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-toggle-btn:hover {
+    background-color: rgba(40, 87, 164, 0.1);
+}
+
+.project-toggle-btn.active {
+    background-color: #2857a4;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(40, 87, 164, 0.3);
+}
+
+.project-timeline {
+    display: none;
+}
+
+.project-timeline.active {
+    display: block;
 }
 
 .experience-designation {
@@ -670,7 +719,8 @@ button:focus {
         left: -9.3% !important;
     }
 
-    #timeline-divider {
+    #timeline-divider,
+    .timeline-divider {
         top: 10%;
         left: 2%;
     }

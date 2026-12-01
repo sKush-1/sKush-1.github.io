@@ -29,6 +29,28 @@ function myFunction() {
   window.location.href = "./index.html";
 }
 
+const projectToggleButtons = document.querySelectorAll(".project-toggle-btn");
+const projectTimelines = document.querySelectorAll(".project-timeline");
+
+projectToggleButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedCategory = button.getAttribute("data-category");
+
+    projectToggleButtons.forEach((btn) => {
+      const isActive = btn === button;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+
+    projectTimelines.forEach((timeline) => {
+      timeline.classList.toggle(
+        "active",
+        timeline.getAttribute("data-category") === selectedCategory
+      );
+    });
+  });
+});
+
 document
   .getElementById("contact-form")
   .addEventListener("submit", function (event) {
